@@ -47,7 +47,7 @@ play = [
 
 [open]
 rules = [
-    { name = "*/", use = ["edit", "open", "reveal"] },
+    # { name = "*/", use = ["edit", "open", "reveal"] },
 
     { mime = "text/*", use = ["edit", "reveal"] },
     { mime = "image/*", use = ["open", "reveal"] },
@@ -58,9 +58,9 @@ rules = [
     { mime = "application/json", use = ["edit", "reveal"] },
     # { mime = "application/pdf", use = ["zathura", "reveal"] },
     { mime = "*/javascript", use = ["edit", "reveal"] },
-    { name = "*.root", use = ["rootbrowse"] },
+    # { name = "*.root", use = ["rootbrowse"] },
 
-    { name = "*.zip", use = ["extract", "reveal"] },
+    # { name = "*.zip", use = ["extract", "reveal"] },
     # { mime = "application/gzip",            use = [ "extract", "reveal" ] },
     # { mime = "application/x-tar",           use = [ "extract", "reveal" ] },
     # { mime = "application/x-bzip",          use = [ "extract", "reveal" ] },
@@ -86,7 +86,7 @@ prepend_previewers = [
     { mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}", run = "ouch" },
 ]
 previewers = [
-    { name = "*/", run = "folder", sync = true },
+    # { name = "*/", run = "folder", sync = true },
     # Code
     { mime = "text/*", run = "code" },
     { mime = "*/xml", run = "code" },

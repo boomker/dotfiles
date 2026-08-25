@@ -9,24 +9,7 @@
 if [[ ("$SHLVL" -eq 1 && ! -o LOGIN) && -s "${ZDOTDIR:-$HOME}/.zprofile" ]]; then
 	source "${ZDOTDIR:-$HOME}/.zprofile"
 fi
-# zerobrew
-export ZEROBREW_DIR=/Users/cyzhu/.zerobrew
-export ZEROBREW_BIN=/Users/cyzhu/.local/bin
-export ZEROBREW_ROOT=/opt/zerobrew
-export ZEROBREW_PREFIX=/opt/zerobrew/prefix
-export PKG_CONFIG_PATH="/opt/zerobrew/prefix/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
-_zb_path_append() {
-    local argpath="$1"
-    case ":${PATH}:" in
-        *:"$argpath":*) ;;
-        *) export PATH="$argpath:$PATH" ;;
-    esac;
-}
-_zb_path_append $ZEROBREW_BIN
-_zb_path_append $ZEROBREW_PREFIX/bin
 
-# zerobrew
-export PATH="/opt/zerobrew/prefix/bin:$PATH"
 # >>> zerobrew >>>
 # zerobrew
 export ZEROBREW_DIR='/Users/cyzhu/.zerobrew'
@@ -34,6 +17,17 @@ export ZEROBREW_BIN='/Users/cyzhu/.zerobrew/bin'
 export ZEROBREW_ROOT='/opt/zerobrew'
 export ZEROBREW_PREFIX='/opt/zerobrew'
 export PKG_CONFIG_PATH="$ZEROBREW_PREFIX/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
+
+# Drop inherited certificate paths after the package manager providing them is removed.
+if [ -n "${CURL_CA_BUNDLE:-}" ] && [ ! -f "$CURL_CA_BUNDLE" ]; then
+  unset CURL_CA_BUNDLE
+fi
+if [ -n "${SSL_CERT_FILE:-}" ] && [ ! -f "$SSL_CERT_FILE" ]; then
+  unset SSL_CERT_FILE
+fi
+if [ -n "${SSL_CERT_DIR:-}" ] && [ ! -d "$SSL_CERT_DIR" ]; then
+  unset SSL_CERT_DIR
+fi
 
 # SSL/TLS certificates (only if ca-certificates is installed)
 if [ -z "${CURL_CA_BUNDLE:-}" ] || [ -z "${SSL_CERT_FILE:-}" ]; then

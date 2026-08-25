@@ -41,11 +41,10 @@ if [[ $- =~ i ]]; then
     export LS_COLORS="$(vivid generate catppuccin-macchiato)"
 
     export PNPM_HOME="$HOME/.pnpm"
-    export PATH="/opt/zerobrew/prefix/bin:$PATH"
-    export PATH="$HOME/.config/kaku/zsh/bin:$PATH"
+    export PATH="$HOME/.local/bin:$PATH"
+    # export PATH="/opt/zerobrew/bin:$PATH"
     export PATH="$HOME/go/bin:$HOME/.cargo/bin:$PATH"
     export PATH="$HOME/.bun/bin:$PNPM_HOME/bin:$PATH"
-    export PATH="$HOME/.zerobrew/bin:$HOME/.local/bin:$PATH"
 
     export MANPATH="/usr/local/opt/coreutils/share/man:${MANPATH}"
     export MANPATH="/usr/local/man:/usr/local/share/man:${MANPATH}"
@@ -214,7 +213,7 @@ if [[ $- =~ i ]]; then
     [[ -e $(which fzf) ]] && zsh-defer source ${PREZCUSMODIR}/user_plugins/fzf.zsh
 
     # vfox
-    [[ -e $(which vfox) ]] && zsh-defer source ${PREZCUSMODIR}/user_plugins/vfox.zsh
+    # [[ -e $(which vfox) ]] && zsh-defer source ${PREZCUSMODIR}/user_plugins/vfox.zsh
 
     # zoxide
     [[ -e $(which zoxide) ]] && zsh-defer source ${PREZCUSMODIR}/user_plugins/zoxide.zsh

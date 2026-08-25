@@ -212,10 +212,10 @@ if [[ $(uname -s) == "Darwin" ]]; then
     alias brcl="brew cleanup --prune=all"
 
     alias lsflags="/bin/ls -lO "
-    # alias ls="eza --color=automatic"
-    alias la="eza -a --color=automatic"
-    alias l="eza --git --icons --color=automatic"
-    alias ll="eza -lh --git --icons --color=automatic --group-directories-first"
+    # alias ls="eza --color=auto"
+    alias la="eza -a --color=auto"
+    alias l="eza --git --icons --color=auto"
+    alias ll="eza -lh --git --icons --color=auto --group-directories-first"
     alias rm="trash"
     alias rmls="trash-list"
     alias rmrs="trash-restore"
@@ -335,7 +335,7 @@ function lt() {
 
     [[ $# == 2 ]] && directory="${2}"
 
-    eza_default_parameter=("-a" "--color-scale" "--icons" "--color=automatic" "--tree" "--level=${level:-2}" '-I='.git'')
+    eza_default_parameter=("-a" "--color-scale" "--icons" "--color=auto" "--tree" "--level=${level:-2}" '-I='.git'')
     eza_parameter=(${eza_default_parameter[@]} ${eza_extra_parameter[@]})
     eza "${eza_parameter[@]}" "${directory:-.}"
 }
