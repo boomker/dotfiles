@@ -2,6 +2,11 @@
 
 if [[ $- =~ i ]]; then
 
+    # Apps can start a non-login interactive shell without a login environment.
+    if [[ ! -o LOGIN && -s "${ZDOTDIR:-$HOME}/.zprofile" ]]; then
+        source "${ZDOTDIR:-$HOME}/.zprofile"
+    fi
+
     # Source Prezto.
     if [[ -s "${ZDOTDIR:-$HOME}/.zprezto/init.zsh" ]]; then
         source "${ZDOTDIR:-$HOME}/.zprezto/init.zsh"
@@ -18,10 +23,6 @@ if [[ $- =~ i ]]; then
     setopt complete_in_word
     unsetopt flowcontrol # use c-s/c-q
 
-    # You may need to manually set your language environment
-    # export LC_ALL='C'
-    export LANG=en_US.UTF-8
-
     export ZSH_AUTOSUGGEST_ACCEPT_WIDGETS=(
         end-of-line
     )
@@ -32,59 +33,21 @@ if [[ $- =~ i ]]; then
         emacs-forward-word
     )
 
-    ## configure Homebrew, PATH(GNU CLI tools) {
-    export MAS_NO_AUTO_INDEX=1
-    export SHELL="/opt/homebrew/bin/zsh"
-    export XDG_CONFIG_HOME="$HOME/.config"
-    export PREZCUSMODIR="$HOME/.zprezto/contrib"
-    export KAKU_ZSH_DIR="$HOME/.config/kaku/zsh"
+    # Shared environment and tool paths are configured in .zprofile.
     export LS_COLORS="$(vivid generate catppuccin-macchiato)"
-
-    export PNPM_HOME="$HOME/.pnpm"
-    export PATH="$HOME/.local/bin:$PATH"
-    # export PATH="/opt/zerobrew/bin:$PATH"
-    export PATH="$HOME/go/bin:$HOME/.cargo/bin:$PATH"
-    export PATH="$HOME/.bun/bin:$PNPM_HOME/bin:$PATH"
-
-    export MANPATH="/usr/local/opt/coreutils/share/man:${MANPATH}"
-    export MANPATH="/usr/local/man:/usr/local/share/man:${MANPATH}"
 
     # Load zsh-completions into fpath before compinit
     fpath=("$PREZCUSMODIR/completions" $fpath)
     if [[ -d "$KAKU_ZSH_DIR/plugins/zsh-completions/src" ]]; then
         fpath=("$KAKU_ZSH_DIR/plugins/zsh-completions/src" $fpath)
     fi
-    ## }
-
-    ## ------ VIM environment config ----------------- {
-    export EDITOR="nvim"
-    export VISUAL="nvim"
-    export VIMRUNTIME="${HOME}/.nvim/runtime"
-    export VIM="/opt/homebrew/opt/neovim/share/nvim"
-    ## }
 
     # OpenCode
     export Z_OC_TAB_OPENCODE_MODEL="minimax/MiniMax-M2.7"
     export Z_OC_TAB_EXPLAIN_PRINT_CMD='bat --plain --color=always --decorations=always --language=markdown --paging=never {}'
 
-    ## ------ Bat && fd & fzf configuration ---------- {
-    if [[ -n $(command -v bat) ]]; then
-        export BATDIFF_USE_DELTA=true
-        export BAT_THEME="Catppuccin Mocha"
-        export MANPAGER="sh -c 'col -bx | bat -l man -p'"
-        export MANROFFOPT='-c'
-    fi
-
-    if [[ -n $(command -v fd) ]]; then
-        export FD_OPTIONS=" \
-            --exclude .git \
-            --exclude .idea \
-            --exclude .venv \
-            --exclude node_modules"
-    fi
-
+    ## ------ Interactive fzf key bindings ---------- {
     if [[ -n $(command -v fzf) ]]; then
-        export FZF_DEFAULT_COMMAND="fd -H --type f ${FD_OPTIONS}"
         export FZF_CTRL_T_COMMAND="${FZF_DEFAULT_COMMAND}"
         export FZF_CTRL_R_OPTS="
             --color header:italic
@@ -97,12 +60,7 @@ if [[ $- =~ i ]]; then
             --bind 'ctrl-y:execute-silent(printf {} | cut -f 2- |pbcopy)+accept'
             --bind 'alt-e:become(nvim {} > /dev/tty)+abort'
             --preview-window=right:70%:wrap --preview
-            '(bat --style=numbers --color=always --line-range=:100 {} ) 2>/dev/null'"
-
-        export FZF_DEFAULT_OPTS="
-            -0 --cycle --multi --height 70% --reverse --border --tiebreak=begin
-            --bind 'ctrl-y:execute-silent(echo {} | pbcopy)+abort'
-            --bind 'alt-a:select-all'"
+             '(bat --style=numbers --color=always --line-range=:100 {} ) 2>/dev/null'"
     fi
     ## }
 
@@ -235,5 +193,4 @@ if [[ $- =~ i ]]; then
 
     # starship prompt
     [[ -e $(which starship) ]] && source ${PREZCUSMODIR}/user_plugins/starship.zsh
-
 fi
