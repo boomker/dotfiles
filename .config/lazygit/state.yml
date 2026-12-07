@@ -1,15 +1,14 @@
 lastupdatecheck: 0
 recentrepos:
+    - /Users/cyzhu/gitrepos/fcitx5-android/lib/libime/src/main/cpp/libime
+    - /Users/cyzhu/gitrepos/rime-fast-xhup/squirrel-dev
+    - /Users/cyzhu/gitrepos/f5a-prebuilder
     - /Users/cyzhu/gitrepos/fcitx5-android
     - /Users/cyzhu/gitrepos/dotfiles
     - /Users/cyzhu/gitrepos/uvcode
-    - /Users/cyzhu/gitrepos/rime-dicts/wangx
     - /Users/cyzhu/gitrepos/rime-fast-xhup
     - /Users/cyzhu/gitrepos/spacehammer
 startuppopupversion: 5
-didshowhunkstaginghint: false
-lastversion: 0.61.0
+lastversion: 0.66.3
 customcommandshistory: []
 hidecommandlog: false
-githubPullRequests:
-    /Users/cyzhu/gitrepos/fcitx5-android: []

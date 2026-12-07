@@ -1,6 +1,4 @@
 gui:
-  authorColors: {}
-  branchColors: {}
   scrollHeight: 2
   scrollPastBottom: true
   mouseEvents: true
@@ -31,6 +29,8 @@ gui:
       - red
     defaultFgColor:
       - default
+    authorColors: {}
+    branchColorPatterns: {}
   commitLength:
     show: true
   skipNoStagedFilesWarning: false
@@ -45,9 +45,9 @@ gui:
   skipRewordInEditorWarning: false
   screenMode: ""
 git:
-  pagers:
+  diffRenderers:
     - colorArg: never
-      pager: "delta --paging=never"
+      command: "delta --paging=never"
       useConfig: false
   commit:
     signOff: false
@@ -202,7 +202,7 @@ keybinding:
     pasteCommits: v
     tagCommit: T
     checkoutCommit: <space>
-    resetCherryPick: <c-R>
+    resetCherryPick: <c-r>
     copyCommitAttributeToClipboard: "y"
     openLogMenu: <c-l>
     openInBrowser: o
