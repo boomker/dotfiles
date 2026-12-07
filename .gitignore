@@ -1,4 +1,5 @@
 .omx/
+logs/
 **/bat/themes
 **/yazi/flavors
 **/yazi/plugins
