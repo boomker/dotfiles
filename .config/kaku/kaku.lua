@@ -90,6 +90,8 @@ config.font_rules = {
 --
 -- 2) Color scheme
 config.color_scheme = 'Catppuccin Macchiato'
+-- Preserve application colors; contrast enhancement can turn Flash labels white.
+config.text_min_contrast_ratio = 1.0
 --
 -- 3) Window size and padding
 -- config.initial_cols = 120
@@ -101,7 +103,8 @@ config.color_scheme = 'Catppuccin Macchiato'
 config.default_prog = { "/opt/homebrew/bin/zsh", "-l", "-c", "tmux new-session -A -D -s  🚀" }
 --
 -- 5) Cursor and scrollback
--- config.default_cursor_style = 'BlinkingBar'
+-- Keep the terminal fallback block-shaped; TUIs (Neovim) switch per mode.
+config.default_cursor_style = 'BlinkingBlock'
 -- config.scrollback_lines = 20000
 --
 -- 6) Add or override a key binding
